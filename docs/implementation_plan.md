@@ -1,61 +1,56 @@
-# Design och Kravspecifikation: AI-stött system för projektplaner
+# Design och Kravspecifikation: AI-stött system för projektplaner (Uppdaterad)
 
-Denna plan beskriver hur vi kommer att utforma kravspecifikationen och systemdesignen för det AI-stötta verktyget för framtagning av projektplaner vid Uppsala universitet. 
+Denna plan beskriver hur vi kommer att utforma kravspecifikationen och systemdesignen för det AI-stötta planeringsverktyget i enlighet med de uppdaterade instruktionerna. 
 
-I enlighet med instruktionerna kommer **ingen implementation eller val av teknik/specifika ramverk** att utföras. Fokus ligger helt på analys, processbeskrivning, användarperspektiv, informationsmodellering och konceptuell systemdesign.
+Projektets fokus har skiftat från ett avancerat realtidsbaserat workshopverktyg till en **förankringsstyrd insamlingsprocess med HTML-output (MVP)**, som kombinerar strukturerad manuell inmatning, import av projektdirektiv, regelbaserad kvalitetsbedömning samt explicit spårbarhet mellan 16 centrala projektartefakter.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - **Grafmodell vs Dokument (Designbeslut):** I enlighet med princip 4 ("Spårbarhet") och designprincipen föreslår vi att systemets kärna ska baseras på en **grafbaserad kunskapsmodell** där mål, risker, intressenter etc. är noder, och projektplanen endast är en genererad vy (projektion) av denna graf. Vi kommer att analysera för- och nackdelar med denna hypotes i modellfilen.
-> - **Språk:** Alla dokument och specifikationer kommer att skrivas på **svenska** i enlighet med användarens förfrågan.
-> - **Wireframe-generation:** Vi kommer att använda `generate_image` för att skapa konceptuella skisser av gränssnittet (t.ex. workshop-dashboard och grafvy) och bädda in dessa i dokumentationen.
-
-## Open Questions
-
-> [!NOTE]
-> - Finns det några specifika färger eller grafiska riktlinjer för Uppsala universitet (t.ex. UU-röd, UU-blå) som vi bör använda i wireframes/skisser? (Vi föreslår UU-röd `#990000` som primär accentfärg).
-> - Vill du att vi använder Mermaid-diagram för domän- och processmodeller för att göra dem visuellt interaktiva i markdown-filerna?
+> - **MVP-avgränsning:** Systemet ska specificeras som en webbapplikation med styrda frågor, formulär och AI-analys. Realtidsavlyssning av workshops och avancerad agentorkestrering skjuts till framtida vidareutveckling.
+> - **Regelbaserad bedömningsmotor:** Bedömningen av artefaktmognad sker längs 5 dimensioner (fyllnadsgrad, kvalitet, förankring, spårbarhet, projektmognad) och baseras på explicita regler och poängsättning, snarare än enbart generella LLM-bedömningar.
+> - **Relationell kärna:** Informationsmodellen ska behandla relationer mellan artefakter (t.ex. *Risk hotar Mål*, *Aktivitet producerar Leverans*) som centrala element, vilket gör att projektplanen kan genereras som en vy över denna modell.
 
 ## Proposed Changes
 
-Vi kommer att skapa en serie strukturerade dokument under `/docs/` som täcker de 12 efterfrågade leverablerna:
+Vi kommer att leverera de 15 efterfrågade punkterna fördelade på 9 dokument under `/docs/`:
 
-### Dokumentation av krav och design
+### 📄 Dokumentstruktur
 
-#### [NEW] [01_processbeskrivning.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/01_processbeskrivning.md)
-Beskrivning av workshopsstegen (Steg 0 till 10), hur AI:n interagerar i realtid (lyssna, analysera, varna), samt hur artefakter växer fram successivt.
+#### [MODIFY] [01_vision_och_process.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/01_vision_och_process.md) (Tidigare `01_processbeskrivning.md`)
+- **Leverabel 1 & 2:** Problemformulering, produktvision och den reviderade processbeskrivningen för MVP:n (från direktiv till HTML-mall).
+- **Mognadsgrader:** Beskrivning av artefakternas livscykel och statusar (ej påbörjad till fastställd).
 
 #### [NEW] [02_anvandare.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/02_anvandare.md)
-Användarpersonas (t.ex. Projektledare, Workshopdeltagare/expert, Styrgruppsmedlem) samt deras User Journeys genom planeringsprocessen.
+- **Leverabel 3 & 4:** User personas (t.ex. Projektledare, Styrgruppsrepresentant, Sakkunnig) och deras User Journeys genom planeringsprocessen.
 
 #### [NEW] [03_use_cases.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/03_use_cases.md)
-Use cases för själva systemet (t.ex. "Skapa projektdirektiv", "Analysera effektmål under workshop", "Konsistensprövning av projektgraf").
+- **Leverabel 5:** Systemets use cases (t.ex. Importera direktiv, Komplettera riskbeskrivning, Genomföra konsistenskontroll, Förankra effektmål).
 
 #### [NEW] [04_datamodell.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/04_datamodell.md)
-Domänmodell och Informationsmodell. Utvärdering av hypotesen om en grafbaserad kunskapsmodell (för- och nackdelar) samt entitetsdefinitioner (mål, risker, intressenter, testfall etc.) och deras relationer.
+- **Leverabel 6, 7 & 8:** Domänmodell, informationsmodell och artefaktmodell för de 16 centrala artefakterna samt relationerna mellan dem.
 
-#### [NEW] [05_arkitektur.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/05_arkitektur.md)
-Konceptuell systemarkitektur (dataskikt, analys/AI-skikt, integrationslager och presentationsskikt) utan att specificera konkreta teknologier.
+#### [NEW] [05_bedomningsmodell.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/05_bedomningsmodell.md)
+- **Leverabel 9:** Detaljerad specifikation av bedömningsmodellen för artefaktmognad, inklusive dimensioner, poängregler och gränsvärden.
 
 #### [NEW] [06_skisser.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/06_skisser.md)
-Wireframes och designkoncept. Kommer att innehålla inbäddade konceptbilder genererade med bildverktyg.
+- **Leverabel 10:** Trådskisser (wireframes) för projektöversikt, processvy, arbetsytor (artefaktvy) och HTML-preview (genererade med `generate_image` med UU-röd `#990000` som accent).
 
 #### [NEW] [07_kravspecifikation.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/07_kravspecifikation.md)
-Funktionella krav (strukturerade per process/modul) och icke-funktionella krav (t.ex. tillgänglighet enligt WCAG 2.2 AA, säkerhet, spårbarhet, integrationskrav).
+- **Leverabel 11 & 12:** Funktionella och icke-funktionella krav (särskilt tillgänglighetskrav enligt WCAG 2.2 AA, spårbarhet och säkerhet).
 
 #### [NEW] [08_risker_och_antaganden.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/08_risker_och_antaganden.md)
-Riskanalys för systemets införande och antaganden för projektets framgång.
+- **Leverabel 13:** Riskanalys för systemets införande samt nödvändiga antaganden för projektets framgång.
 
-#### [NEW] [09_mvp.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/09_mvp.md)
-Prioriterad MVP-avgränsning med fasindelning för utveckling.
+#### [NEW] [09_mvp_och_framtid.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/09_mvp_och_framtid.md)
+- **Leverabel 14 & 15:** Prioriterad MVP-avgränsning (in/out) samt förslag till framtida vidareutveckling (realtidslyssning, SharePoint-integration, etc.).
 
 ---
 
 ## Verification Plan
 
 ### Manuell verifiering
-- Säkerställa att alla 12 punkter från uppdraget är fullständigt adresserade i dokumenten.
-- Verifiera att ingen kod eller teknikval (såsom val av databas, molnleverantör, eller ramverk) nämns som fastställda beslut i dokumenten.
-- Kontrollera att alla genererade wireframes är inbäddade och synliga i [06_skisser.md](file:///c:/Users/gunso745/OneDrive - Uppsala universitet/projektplanering/docs/06_skisser.md).
-- Verifiera att länkarna fungerar och att ändringarna har pushats till GitHub.
+- Säkerställa att alla 15 leverabler från avsnitt 11 i instruktionerna är fullständigt dokumenterade.
+- Kontrollera att den gamla realtidsavlyssningsprocessen har ersatts av den guidade insamlingsprocessen i processbeskrivningen.
+- Verifiera att ingen kod eller teknikval (såsom val av specifik databas eller frontendramverk) har föreskrivits.
+- Kontrollera att wireframes i `docs/06_skisser.md` är korrekt inbäddade.

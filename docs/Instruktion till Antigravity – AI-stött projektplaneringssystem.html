@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>Instruktion till Antigravity – AI-stött projektplaneringssystem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      max-width: 980px;
+      margin: 48px auto;
+      padding: 0 28px;
+      color: #1f2933;
+      background: #ffffff;
+    }
+    h1, h2, h3 { line-height: 1.25; color: #111827; }
+    h1 { font-size: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.4em; }
+    h2 { margin-top: 2.2em; font-size: 1.35rem; }
+    h3 { margin-top: 1.5em; font-size: 1.05rem; }
+    p { margin: 0.7em 0; }
+    li { margin: 0.25em 0; }
+    .note { background: #f3f4f6; border-left: 4px solid #6b7280; padding: 1em 1.2em; margin: 1.5em 0; }
+    .warning { background: #fff7ed; border-left: 4px solid #f97316; padding: 1em 1.2em; margin: 1.5em 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; font-size: 0.95rem; }
+    th, td { border: 1px solid #d1d5db; padding: 0.55em 0.7em; vertical-align: top; }
+    th { background: #f9fafb; text-align: left; }
+    .process {
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 1em;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Instruktion till Antigravity – AI-stött projektplaneringssystem</h1>
+
+<div class="note">
+  <p><strong>Uppdragets fas:</strong> Detta arbete avser enbart planering, analys och specifikation. Ingen implementation ska göras i detta skede.</p>
+</div>
+
+<h2>1. Syfte</h2>
+
+<p>Ta fram en komplett specifikation för ett AI-stött system som hjälper projektledare, projektgrupper och styrgrupper att samla in, förankra, kvalitetssäkra och strukturera den information som krävs för att skapa ifyllda projektmallar.</p>
+
+<p>Systemets slutliga output ska vara ifyllda projektmallar, i första hand HTML-baserade mallar som senare kan exporteras eller omvandlas till andra format vid behov.</p>
+
+<p>Systemet ska inte primärt vara en dokumentgenerator. Det ska vara ett metodstöd för att driva en god projektplaneringsprocess.</p>
+
+<h2>2. Grundläggande produktidé</h2>
+
+<p>Systemet ska stödja en styrd process där projektets centrala artefakter växer fram stegvis. Det ska hjälpa användaren att förstå vad som behöver samlas in, vilka som behöver bidra, vad som behöver förankras och hur väl respektive artefakt håller utifrån god projektstyrningspraxis.</p>
+
+<p>AI ska användas för att föreslå formuleringar, identifiera luckor, ställa kontrollfrågor och bedöma kvalitet. Människor fattar beslut, bekräftar innehåll och ansvarar för förankring.</p>
+
+<div class="warning">
+  <p><strong>Viktig avgränsning:</strong> Bygg inte ett komplett realtidsbaserat workshopverktyg i detta skede. Specificera en MVP som fungerar med styrda frågor, formulär, manuell inmatning och AI-stödd analys. Realtidslyssning, flera AI-agenter och avancerad workshoporkestrering kan beskrivas som framtida vidareutveckling.</p>
+</div>
+
+<h2>3. Enklast tänkbara lösning för MVP</h2>
+
+<p>MVP:n ska vara en förankringsstyrd insamlingsprocess med HTML-output.</p>
+
+<div class="process">Projektdirektiv
+→ AI extraherar grunddata
+→ Guidad process per artefakt
+→ Användare kompletterar och förankrar
+→ Systemet bedömer fyllnadsgrad, kvalitet, förankring och spårbarhet
+→ HTML-mallar fylls löpande
+→ Projektplan och bilagor kan granskas som output</div>
+
+<p>Systemet bör alltså bestå av en projektöversikt, en processvy med steg och status, formulär eller arbetsytor för varje artefakt, AI-stöd för analys, kontrollfrågor och förbättringsförslag, en bedömningsmotor för artefaktmognad samt HTML-mallar som fylls med strukturerad information.</p>
+
+<h2>4. Centrala artefakter</h2>
+
+<p>Specificera systemet så att följande artefakter hanteras som egna objekt, inte bara som textavsnitt i ett dokument:</p>
+
+<ul>
+  <li>Projektdirektiv</li>
+  <li>Effektmål</li>
+  <li>Projektmål</li>
+  <li>Risker och riskregister</li>
+  <li>Intressenter</li>
+  <li>Målgrupper</li>
+  <li>Målgruppernas behov</li>
+  <li>Kommunikationsaktiviteter</li>
+  <li>Leveranser</li>
+  <li>Aktiviteter</li>
+  <li>Arbetspaket</li>
+  <li>Use cases, om applicerbart</li>
+  <li>Testfall, om applicerbart</li>
+  <li>Beslut</li>
+  <li>Antaganden</li>
+  <li>Öppna frågor</li>
+</ul>
+
+<h2>5. Process som ska stödjas</h2>
+
+<h3>5.1 Projektdirektiv</h3>
+<p>Systemet ska kunna ta emot ett projektdirektiv som input. Projektdirektivet används för att extrahera grunddata såsom bakgrund, syfte, effektmål, projektmål, tidsram, budgetram, organisation, omfattning och avgränsningar.</p>
+
+<h3>5.2 Effektmål</h3>
+<p>Styrgruppen äger effektmålen. Systemet ska hjälpa till att bedöma om effektmålen är tillräckligt tydliga och SMARTA: specifika, mätbara, accepterade, realistiska och tidsatta. AI ska kunna föreslå förbättrade formuleringar, men inte fastställa målen.</p>
+
+<h3>5.3 Projektmål</h3>
+<p>Projektgruppen arbetar med att konkretisera projektmålen och säkerställa att de stödjer effektmålen. Systemet ska kontrollera att varje projektmål har en begriplig koppling till minst ett effektmål.</p>
+
+<h3>5.4 Riskanalys</h3>
+<p>Systemet ska stödja framtagande av riskregister. Risker ska kunna beskrivas med orsak, konsekvens, sannolikhet, påverkan, risknivå, riskägare, åtgärd och uppföljning. AI ska kunna skilja mellan risk, problem, antagande, beroende och öppen fråga.</p>
+
+<h3>5.5 Intressentanalys</h3>
+<p>Systemet ska stödja identifiering av intressenter och omvandling av dessa till målgrupper med tydliga behov. Resultatet ska kunna användas som grund för kommunikationsplan, utbildningsbehov, förändringsledning och införandeaktiviteter.</p>
+
+<h3>5.6 Kommunikationsplan</h3>
+<p>Systemet ska skapa kommunikationsplan utifrån målgruppernas behov. Kommunikationsplanen ska innehålla målgrupp, behov, syfte, huvudbudskap, kanal, aktivitet, tidpunkt, ansvarig och önskad effekt. Systemet ska flagga målgrupper som saknar kommunikationsaktivitet.</p>
+
+<h3>5.7 Omfattning, leveranser och aktiviteter</h3>
+<p>Systemet ska hjälpa projektgruppen att svara på frågan: vad ska projektet faktiskt göra? Resultatet ska vara en strukturerad leverans- och aktivitetsmodell. Systemet ska kontrollera att projektets aktiviteter och leveranser hänger ihop med projektmålen och inte ligger utanför beslutade avgränsningar.</p>
+
+<h3>5.8 Use cases och testfall</h3>
+<p>Om projektets natur kräver det ska systemet stödja framtagning av use cases och testfall. Use cases ska kopplas till aktörer, målgrupper, leveranser, krav, risker och projektmål. Testfall ska kopplas till use cases, krav, risker eller acceptanskriterier.</p>
+
+<h3>5.9 Konsistenskontroll</h3>
+<p>Systemet ska kunna analysera relationerna mellan artefakter och identifiera luckor, motsägelser och svag spårbarhet.</p>
+
+<ul>
+  <li>Effektmål saknar projektmål.</li>
+  <li>Projektmål saknar leverans.</li>
+  <li>Leverans saknar aktivitet.</li>
+  <li>Risk saknar åtgärd.</li>
+  <li>Målgrupp saknar kommunikationsaktivitet.</li>
+  <li>Aktivitet saknar målanknytning.</li>
+  <li>Use case saknar testfall.</li>
+  <li>Föreslagen aktivitet strider mot avgränsning.</li>
+</ul>
+
+<h2>6. Artefaktmognad och kvalitetsbedömning</h2>
+
+<p>Systemet ska visa i vilken grad respektive artefakt är korrekt och tillräckligt ifylld. Detta innebär inte bara att obligatoriska fält finns, utan att innehållet bedöms utifrån hur projekt bör drivas för att ge goda förutsättningar för resultat.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Betydelse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fyllnadsgrad</td>
+      <td>Om nödvändiga fält och uppgifter finns.</td>
+    </tr>
+    <tr>
+      <td>Kvalitetsgrad</td>
+      <td>Om innehållet är användbart, tydligt, relevant och tillräckligt konkret.</td>
+    </tr>
+    <tr>
+      <td>Förankringsgrad</td>
+      <td>Om rätt personer eller roller har deltagit, granskat eller bekräftat innehållet.</td>
+    </tr>
+    <tr>
+      <td>Spårbarhetsgrad</td>
+      <td>Om artefakten hänger ihop med andra artefakter, till exempel mål, risker, leveranser och kommunikationsaktiviteter.</td>
+    </tr>
+    <tr>
+      <td>Projektmognad</td>
+      <td>Samlad bedömning av om artefakten är tillräckligt mogen för att användas i projektplanen.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>6.1 Exempel: effektmål</h3>
+<p>Effektmål bör bedömas mot SMART-kriterierna: specifikt, mätbart, accepterat, realistiskt och tidsatt. Det ska också finnas koppling till projektmål och uppföljningsmetod.</p>
+
+<h3>6.2 Exempel: riskanalys</h3>
+<p>Riskanalysen bör bedömas utifrån om den täcker relevanta riskkategorier, om riskerna är tydligt formulerade, om konsekvenser är beskrivna, om riskägare finns och om åtgärderna är konkreta.</p>
+
+<h3>6.3 Exempel: kommunikationsplan</h3>
+<p>Kommunikationsplanen bör bedömas utifrån om alla viktiga målgrupper har identifierade behov, budskap, kanaler, aktiviteter, ansvariga och tidpunkter.</p>
+
+<h2>7. Bedömningsmotor</h2>
+
+<p>Specificera en enkel bedömningsmotor. Den ska inte bygga på AI:s allmänna omdöme ensamt, utan på explicita regler, kriterier och poängsättning.</p>
+
+<p>AI kan däremot hjälpa till med kvalitativa bedömningar, till exempel om ett mål är otydligt, om en risk egentligen är ett problem eller om en aktivitet saknar tydlig målanknytning.</p>
+
+<div class="process">Effektmål: 82 %
+Fyllnadsgrad: 100 %
+Kvalitetsgrad: 70 %
+Förankringsgrad: 60 %
+Spårbarhetsgrad: 90 %
+
+Rekommendation:
+Målet är relativt välformulerat men saknar tydlig uppföljningsmetod och behöver bekräftas av styrgruppen.</div>
+
+<h2>8. Status och förankring</h2>
+
+<p>Varje artefakt ska kunna ha status: ej påbörjad, pågår, behöver kompletteras, AI-förslag finns, granskad, förankrad eller fastställd.</p>
+
+<p>Förankring ska inte vara en kosmetisk status. Systemet ska kunna visa vem eller vilken roll som behöver bekräfta artefakten. Exempel: effektmål bör förankras av styrgruppen. Projektmål kan bearbetas av projektgruppen men bör kunna härledas till styrgruppens effektmål.</p>
+
+<h2>9. Output</h2>
+
+<p>Systemets output ska vara ifyllda projektmallar i HTML-format. Minst följande mallar bör kunna specificeras:</p>
+
+<ul>
+  <li>Projektplan</li>
+  <li>Riskanalys/riskregister</li>
+  <li>Intressentanalys</li>
+  <li>Kommunikationsplan</li>
+  <li>Leverans- och aktivitetsplan</li>
+  <li>Use cases, om applicerbart</li>
+  <li>Testfall, om applicerbart</li>
+</ul>
+
+<p>Mallarna ska fyllas från den strukturerade modellen, inte från ostrukturerad textklippning.</p>
+
+<h2>10. Viktig designprincip</h2>
+
+<p>Undersök om systemets kärna bör vara en enkel relationsmodell mellan artefakter. Den behöver inte vara en fullskalig grafdatabas i MVP, men specifikationen bör behandla relationer som centrala.</p>
+
+<ul>
+  <li>Projektmål bidrar till effektmål.</li>
+  <li>Leverans uppfyller projektmål.</li>
+  <li>Aktivitet producerar leverans.</li>
+  <li>Risk hotar mål eller leverans.</li>
+  <li>Åtgärd hanterar risk.</li>
+  <li>Målgrupp har behov.</li>
+  <li>Kommunikationsaktivitet riktas till målgrupp.</li>
+  <li>Use case verifieras av testfall.</li>
+</ul>
+
+<p>Projektplanen ska ses som en vy över denna underliggande modell.</p>
+
+<h2>11. Leverabler från Antigravity</h2>
+
+<ol>
+  <li>Problemformulering och produktvision.</li>
+  <li>Processbeskrivning för MVP.</li>
+  <li>User personas.</li>
+  <li>User journeys.</li>
+  <li>Use cases för systemet.</li>
+  <li>Domänmodell.</li>
+  <li>Informationsmodell.</li>
+  <li>Artefaktmodell inklusive relationer.</li>
+  <li>Bedömningsmodell för artefaktmognad.</li>
+  <li>Wireframes/skisser för projektöversikt, processvy, artefaktvy och HTML-preview.</li>
+  <li>Funktionella krav.</li>
+  <li>Icke-funktionella krav.</li>
+  <li>Risker och antaganden.</li>
+  <li>Prioriterad MVP-avgränsning.</li>
+  <li>Förslag till framtida vidareutveckling.</li>
+</ol>
+
+<h2>12. Saker som uttryckligen inte ska göras nu</h2>
+
+<ul>
+  <li>Ingen implementation.</li>
+  <li>Ingen kod.</li>
+  <li>Inga teknikval som låser lösningen i onödan.</li>
+  <li>Ingen realtidslyssning som MVP-krav.</li>
+  <li>Ingen fullskalig agentarkitektur som MVP-krav.</li>
+  <li>Ingen integration med Teams, SharePoint, Copilot eller GitHub som MVP-krav.</li>
+  <li>Ingen DOCX-generering som förstahandskrav.</li>
+</ul>
+
+<h2>13. Sammanfattande formulering</h2>
+
+<p>Specificera ett AI-stött verktyg som hjälper projektledare att stegvis samla in, förankra och kvalitetssäkra projektinformation så att korrekta och användbara projektmallar kan genereras i HTML-format. Systemet ska bedöma artefakternas mognad utifrån fyllnadsgrad, kvalitet, förankring och spårbarhet. Målet är inte bara att producera dokument, utan att förbättra förutsättningarna för att projektet drivs rätt från början.</p>
+
+</body>
+</html>
